@@ -24,6 +24,7 @@ const CSS_FILES = [
 const JS_ASSETS = [
   ['js', 'state.js'], ['js', 'i18n', 'en.js'], ['js', 'i18n', 'it.js'], ['js', 'i18n.js'],
   ['js', 'htmlSafety.js'], ['js', 'versionDisplay.js'], ['js', 'packageMetrics.js'], ['js', 'filters.js'],
+  ['js', 'dependencyAiPrompt.js'],
   ['js', 'table', 'rowBuilder.js'], ['js', 'table', 'events.js'], ['js', 'table', 'rowContextMenu.js'],
   ['js', 'table', 'dialogs', 'unusedRemoveConfirm.js'], ['js', 'table', 'dialogs.js'],
   ['js', 'table', 'bulk.js'], ['js', 'table.js'], ['js', 'modal.js'], ['js', 'tour.js'],

@@ -14,20 +14,10 @@ import {
   willUseGlobalPython,
 } from '../../src/modules/packageScanner/pythonResolver.js';
 import { stubLogger } from '../helpers/stubLogger.js';
-
-type VscodeTestApi = {
-  __test: {
-    reset: () => void;
-    setWorkspaceFolders: (folders: Array<{ uri: { fsPath: string }; name?: string }> | null) => void;
-    setActiveTextEditor: (editor: { document: { uri: { fsPath: string } } } | null) => void;
-    setConfiguration: (values: Record<string, unknown>) => void;
-    makeFolder: (fsPath: string, name?: string) => { uri: { fsPath: string }; name?: string };
-  };
-};
-
-function getVscodeTestApi(): VscodeTestApi['__test'] {
-  return (require('vscode') as VscodeTestApi).__test;
-}
+import {
+  requireVscodeTestApi,
+  skipSuiteWithoutVscodeTestApi,
+} from '../helpers/vscodeTestApi.js';
 
 function createVenvPython(root: string, subdir = '.venv'): string {
   const isWindows = process.platform === 'win32';
@@ -39,18 +29,20 @@ function createVenvPython(root: string, subdir = '.venv'): string {
   return pythonPath;
 }
 
-suite('pythonResolver', () => {
+suite('pythonResolver', function () {
+  suiteSetup(skipSuiteWithoutVscodeTestApi);
+
   let rootA: string;
   let rootB: string;
 
   setup(() => {
     rootA = fs.mkdtempSync(path.join(os.tmpdir(), 'ppv-root-a-'));
     rootB = fs.mkdtempSync(path.join(os.tmpdir(), 'ppv-root-b-'));
-    getVscodeTestApi().reset();
+    requireVscodeTestApi().reset();
   });
 
   teardown(() => {
-    getVscodeTestApi().reset();
+    requireVscodeTestApi().reset();
     fs.rmSync(rootA, { recursive: true, force: true });
     fs.rmSync(rootB, { recursive: true, force: true });
   });
@@ -81,7 +73,7 @@ suite('pythonResolver', () => {
 
   test('resolvePythonPath scans all workspace folders for venv', () => {
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -94,7 +86,7 @@ suite('pythonResolver', () => {
   test('resolvePythonPath prefers active editor workspace when both roots have venv', () => {
     createVenvPython(rootA);
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -108,7 +100,7 @@ suite('pythonResolver', () => {
   });
 
   test('getActiveEditorWorkspaceRoot maps open file to containing workspace folder', () => {
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setActiveTextEditor({
       document: { uri: { fsPath: path.join(rootB, 'src', 'server.py') } },
     });
@@ -126,7 +118,7 @@ suite('pythonResolver', () => {
 
   test('willUseGlobalPython is false when python belongs to another workspace root', () => {
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -140,7 +132,7 @@ suite('pythonResolver', () => {
   });
 
   test('willUseGlobalPython is true for system python with no workspace venv match', () => {
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -154,7 +146,7 @@ suite('pythonResolver', () => {
 
   test('resolveHealthCheckCwd uses owning root for resolved python path', () => {
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -174,7 +166,7 @@ suite('pythonResolver', () => {
   test('resolvePythonPath prefers manually selected root over active editor', () => {
     createVenvPython(rootA);
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'CogniLab_MR'),
       vscodeTest.makeFolder(rootB, 'cogniplay.webservice'),
@@ -190,7 +182,7 @@ suite('pythonResolver', () => {
   test('resolveHealthCheckCwd returns manually selected root', () => {
     createVenvPython(rootA);
     createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA),
       vscodeTest.makeFolder(rootB),
@@ -202,7 +194,7 @@ suite('pythonResolver', () => {
 
   test('listWorkspaceVenvProjects returns only folders with on-disk venv', () => {
     const venvB = createVenvPython(rootB);
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'frontend'),
       vscodeTest.makeFolder(rootB, 'backend'),
@@ -220,7 +212,7 @@ suite('pythonResolver', () => {
     const configPath = isWindows
       ? '${workspaceFolder}/.venv/Scripts/python.exe'
       : '${workspaceFolder}/.venv/bin/python';
-    const vscodeTest = getVscodeTestApi();
+    const vscodeTest = requireVscodeTestApi();
     vscodeTest.setWorkspaceFolders([vscodeTest.makeFolder(rootA)]);
     vscodeTest.setConfiguration({
       pythonPath: configPath,

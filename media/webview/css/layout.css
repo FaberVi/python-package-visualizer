@@ -115,6 +115,7 @@
   font-weight:  500;
 }
 
+#btn-ai-prompt,
 #btn-safe-mode {
   padding:      5px 10px;
   background:   var(--vscode-dropdown-background);
@@ -128,8 +129,14 @@
   transition:   border-color var(--ease), background var(--ease), color var(--ease);
 }
 
+#btn-ai-prompt:hover,
 #btn-safe-mode:hover {
   border-color: var(--vscode-focusBorder);
+}
+
+#btn-ai-prompt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 #btn-safe-mode.active {

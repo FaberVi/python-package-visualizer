@@ -31,6 +31,7 @@ const JS_ASSETS: JsAsset[] = [
   { segments: ['js', 'versionDisplay.js'],    placeholder: 'VERSION_DISPLAY_JS_URI' },
   { segments: ['js', 'packageMetrics.js'],    placeholder: 'PACKAGE_METRICS_JS_URI' },
   { segments: ['js', 'filters.js'],           placeholder: 'FILTERS_JS_URI' },
+  { segments: ['js', 'dependencyAiPrompt.js'], placeholder: 'DEPENDENCY_AI_PROMPT_JS_URI' },
   { segments: ['js', 'table', 'rowBuilder.js'], placeholder: 'TABLE_ROW_BUILDER_JS_URI' },
   { segments: ['js', 'table', 'events.js'],     placeholder: 'TABLE_EVENTS_JS_URI' },
   { segments: ['js', 'table', 'rowContextMenu.js'], placeholder: 'TABLE_ROW_CONTEXT_MENU_JS_URI' },

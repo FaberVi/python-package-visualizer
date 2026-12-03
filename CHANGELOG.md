@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.3] — 2026-12-03
+
+### Added
+
+- Package list: **AI prompt** toolbar button copies a Markdown update plan (align drift, then patch, minor, and major updates) for a manual agent
+
+### Changed
+
+- Minimum supported VS Code engine `^1.146.0`, aligned with `@types/vscode` 1.146.0 and vsce 4 validation
+
+### Tests
+
+- Unit tests for AI prompt generation (bump types, align vs update dedup, Poetry/uv commands, Safe Mode inclusion)
+
 ## [3.3.2] — 2026-09-10
 
 ### Fixed

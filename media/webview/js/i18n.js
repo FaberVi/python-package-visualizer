@@ -119,6 +119,12 @@ window.applyStaticTranslations = function () {
     fg.options[6].textContent = t('toolbar.optional');
   }
 
+  const elAiPrompt = document.getElementById('btn-ai-prompt');
+  if (elAiPrompt) {
+    elAiPrompt.textContent = t('toolbar.aiPrompt');
+    elAiPrompt.title = t('toolbar.aiPromptTitle');
+  }
+
   const elSafeMode = document.getElementById('btn-safe-mode');
   if (elSafeMode) {
     elSafeMode.textContent = t('toolbar.safeMode');

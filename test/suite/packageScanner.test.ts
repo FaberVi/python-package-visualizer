@@ -5,18 +5,7 @@ import * as os from 'os';
 import { PackageScanner, sanitizeRequiresList } from '../../src/modules/packageScanner.js';
 import { setSelectedVenvRoot } from '../../src/services/activeVenvRoot.js';
 import { stubLogger } from '../helpers/stubLogger.js';
-
-type VscodeTestApi = {
-  __test: {
-    reset: () => void;
-    setWorkspaceFolders: (folders: Array<{ uri: { fsPath: string }; name?: string }> | null) => void;
-    makeFolder: (fsPath: string, name?: string) => { uri: { fsPath: string }; name?: string };
-  };
-};
-
-function getVscodeTestApi(): VscodeTestApi['__test'] {
-  return (require('vscode') as VscodeTestApi).__test;
-}
+import { getVscodeTestApi } from '../helpers/vscodeTestApi.js';
 
 function makeStubContext(): import('vscode').ExtensionContext {
   return {
@@ -330,14 +319,17 @@ suite('PackageScanner', () => {
     assert.deepStrictEqual(map.get('pyjwt')?.requires, []);
   });
 
-  test('resolvePythonForWorkspace prefers local venv over globally selected project', async () => {
+  test('resolvePythonForWorkspace prefers local venv over globally selected project', async function () {
+    const vscodeTest = getVscodeTestApi();
+    if (!vscodeTest) {
+      this.skip();
+    }
     const rootA = fs.mkdtempSync(path.join(os.tmpdir(), 'ppv-scan-a-'));
     const rootB = fs.mkdtempSync(path.join(os.tmpdir(), 'ppv-scan-b-'));
     const venvA = createVenvPython(rootA);
     createVenvPython(rootB);
     const context = makeStubContext();
     await setSelectedVenvRoot(context, rootB);
-    const vscodeTest = getVscodeTestApi();
     vscodeTest.setWorkspaceFolders([
       vscodeTest.makeFolder(rootA, 'project-a'),
       vscodeTest.makeFolder(rootB, 'project-b'),
@@ -354,10 +346,13 @@ suite('PackageScanner', () => {
     }
   });
 
-  test('getPreferredVenvRoot ignores stale selection outside workspace', async () => {
+  test('getPreferredVenvRoot ignores stale selection outside workspace', async function () {
+    const vscodeTest = getVscodeTestApi();
+    if (!vscodeTest) {
+      this.skip();
+    }
     const context = makeStubContext();
     await setSelectedVenvRoot(context, 'C:\\removed\\project');
-    const vscodeTest = getVscodeTestApi();
     vscodeTest.setWorkspaceFolders([vscodeTest.makeFolder(tmpDir)]);
     const contextualScanner = new PackageScanner(stubLogger, context);
 

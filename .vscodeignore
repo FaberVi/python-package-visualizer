@@ -4,6 +4,7 @@ src/**
 test/**
 out/**
 out-test/**
+coverage/**
 node_modules/**
 .gitignore
 esbuild.js

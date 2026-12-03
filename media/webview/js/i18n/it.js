@@ -41,6 +41,8 @@ window.i18n.it = {
   'toolbar.docs': 'Documentazione',
   'toolbar.lint': 'Lint',
   'toolbar.optional': 'Opzionale',
+  'toolbar.aiPrompt': '✨ Prompt AI',
+  'toolbar.aiPromptTitle': 'Copia un piano di aggiornamento dipendenze per Cursor Agent (aggiornamenti + allinea)',
   'toolbar.safeMode': '🛡 Modalità Sicura',
   // Stats bar
   'stats.upToDate': 'Aggiornati',
@@ -386,6 +388,8 @@ window.i18n.it = {
   'forceUpdate.confirmTitle': 'Forzare l\'aggiornamento?',
   'forceUpdate.confirmMessage': 'Aggiornare {name} potrebbe peggiorare i conflitti di dipendenze. Continua solo se sai cosa stai facendo.',
   'toast.copied': '✓ Copiato negli appunti',
+  'toast.aiPromptCopied': '✓ Piano aggiornamenti copiato negli appunti',
+  'toast.aiPromptEmpty': 'Nessun aggiornamento o azione di allineamento da copiare',
   'toast.copyFailed': '⚠ Copia fallita',
   // Language
   'lang.label': '🌐',

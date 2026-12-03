@@ -4,6 +4,7 @@ window.setupDomListeners = function () {
   window.showLoading?.(window.t('loading.scanning') || 'Scanning workspace…');
 
   const elRefresh = document.getElementById('btn-refresh');
+  const elBtnAiPrompt = document.getElementById('btn-ai-prompt');
   const elBtnSafeMode = document.getElementById('btn-safe-mode');
   const elLangSelect = document.getElementById('lang-select');
   const elSearch = document.getElementById('search');
@@ -49,6 +50,10 @@ window.setupDomListeners = function () {
     window.showLoading?.('Refreshing...');
   });
 
+  elBtnAiPrompt?.addEventListener('click', () => {
+    void window.copyDependencyAiPrompt?.();
+  });
+
   // Safe Mode toggle binder
   if (elBtnSafeMode) {
     elBtnSafeMode.addEventListener('click', () => {
@@ -62,6 +67,7 @@ window.setupDomListeners = function () {
       if (window.activeTab === 'list') {
         window.renderTable?.(window.getFiltered());
       }
+      window.updateAiPromptButton?.();
     });
   }
 

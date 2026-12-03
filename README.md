@@ -4,9 +4,9 @@
 
 **Community-maintained fork — dependency manager for Python projects in VS Code & Cursor**
 
-![Version](https://img.shields.io/badge/version-3.3.2-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.3.3-blue?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
-![VS Code](https://img.shields.io/badge/vscode-%5E1.105.0-007ACC?style=flat-square&logo=visualstudiocode)
+![VS Code](https://img.shields.io/badge/vscode-%5E1.146.0-007ACC?style=flat-square&logo=visualstudiocode)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square&logo=python)
 
 *Visualize, manage, and audit your Python workspace dependencies — all from inside VS Code.*
@@ -231,7 +231,11 @@ Inside the Package Visualizer panel:
 
 > 📋 **Full release history:** [CHANGELOG.md](CHANGELOG.md)
 
-## 🎯 What's New in v3.3.2
+## 🎯 What's New in v3.3.3
+
+- ✨ **AI prompt** — copy a structured Markdown update plan (align drift, patch, minor, major) from the package list toolbar for Cursor Agent
+
+### v3.3.2
 
 - 🎯 **Pin-aware drift & Align** — out-of-sync detection and Align follow your chosen pin, not just `==` in the file; bulk Align restores pinned versions
 
@@ -306,10 +310,10 @@ You can also pick a requirements file manually from the dashboard or the in-pane
 
 ```bash
 # VS Code
-code --install-extension python-package-visualizer-community-3.3.2.vsix
+code --install-extension python-package-visualizer-community-3.3.3.vsix
 
 # Cursor
-cursor --install-extension python-package-visualizer-community-3.3.2.vsix --force
+cursor --install-extension python-package-visualizer-community-3.3.3.vsix --force
 ```
 
 Or run the full pipeline from the project root:
@@ -326,7 +330,7 @@ Or run the full pipeline from the project root:
 
 - [Node.js](https://nodejs.org/) **v18+**
 - [npm](https://www.npmjs.com/) (bundled with Node.js)
-- [VS Code](https://code.visualstudio.com/) or [Cursor](https://cursor.com/) **^1.105.0**
+- [VS Code](https://code.visualstudio.com/) or [Cursor](https://cursor.com/) **^1.146.0**
 
 ### Setup
 

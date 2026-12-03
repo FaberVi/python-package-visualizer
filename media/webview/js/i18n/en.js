@@ -41,6 +41,8 @@ window.i18n.en = {
   'toolbar.docs': 'Docs',
   'toolbar.lint': 'Lint',
   'toolbar.optional': 'Optional',
+  'toolbar.aiPrompt': '✨ AI prompt',
+  'toolbar.aiPromptTitle': 'Copy a dependency update plan for Cursor Agent (updates + align)',
   'toolbar.safeMode': '🛡 Safe Mode',
   // Stats bar
   'stats.upToDate': 'up to date',
@@ -386,6 +388,8 @@ window.i18n.en = {
   'forceUpdate.confirmTitle': 'Force update?',
   'forceUpdate.confirmMessage': 'Updating {name} may worsen dependency conflicts. Continue only if you know what you are doing.',
   'toast.copied': '✓ Copied to clipboard',
+  'toast.aiPromptCopied': '✓ Update plan copied to clipboard',
+  'toast.aiPromptEmpty': 'No updates or align actions to copy',
   'toast.copyFailed': '⚠ Copy failed',
   // Language
   'lang.label': '🌐',

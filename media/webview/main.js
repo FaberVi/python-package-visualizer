@@ -8,6 +8,7 @@ window.renderAll = function () {
 
   if (!(window.allPackages || []).length) {
     window.showEmpty?.(window.depFilesEmpty);
+    window.updateAiPromptButton?.();
     return;
   }
 
@@ -31,6 +32,7 @@ window.renderAll = function () {
   }
 
   window.updateBulkBar();
+  window.updateAiPromptButton?.();
 };
 
 window.setupMessageRouter?.();
