@@ -20,7 +20,7 @@ suite('RequirementsGenerator', () => {
   });
 
   teardown(() => {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('generates sorted requirements from real import scan', async () => {

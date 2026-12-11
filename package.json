@@ -2,12 +2,12 @@
   "name": "python-package-visualizer-community",
   "displayName": "Python Package Visualizer (Community)",
   "description": "Community-maintained fork to visualize, manage and audit Python workspace dependencies — version checks, CVE badges, unused package detection, dependency graph, uv migration, and one-click updates.",
-  "version": "3.3.3",
+  "version": "3.3.4",
   "icon": "media/icon.png",
   "publisher": "FaberVi",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.146.0"
+    "vscode": "^1.141.0"
   },
   "categories": [
     "Other",
@@ -257,16 +257,21 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.11",
-    "@types/vscode": "^1.146.0",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "1.140.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript/compiler7": "npm:typescript@^7.0.2",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "c8": "^12.0.0",
     "esbuild": "^0.28.2",
-    "glob": "^15.0.0",
+    "glob": "^15.0.3",
     "mocha": "^12.0.3",
-    "typescript": "^6.0.3"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.12",
+    "glob": "^15.0.3"
   }
 }

@@ -60,7 +60,7 @@ suite('projectVisualizerConfig', () => {
   teardown(() => {
     vscode.window.showWarningMessage = originalWarn;
     resetProjectVisualizerConfigForTests();
-    fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    fs.rmSync(workspaceRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('writes schema with sorted keys and trailing newline', async () => {
@@ -222,7 +222,7 @@ suite('projectVisualizerConfig', () => {
       assert.strictEqual(getPinnedPackages(ctx, workspaceRoot).get('flask'), undefined);
       assert.strictEqual(getPinnedPackages(ctx, otherRoot).get('requests'), undefined);
     } finally {
-      fs.rmSync(otherRoot, { recursive: true, force: true });
+      fs.rmSync(otherRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 

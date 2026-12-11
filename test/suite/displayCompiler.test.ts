@@ -21,7 +21,7 @@ suite('displayCompiler', () => {
   });
 
   teardown(() => {
-    fs.rmSync(cacheDir, { recursive: true, force: true });
+    fs.rmSync(cacheDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   const scanned: ScannedPackage[] = [

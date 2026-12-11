@@ -40,8 +40,8 @@ suite('pinnedPackages', () => {
 
   teardown(() => {
     resetProjectVisualizerConfigForTests();
-    fs.rmSync(workspaceRoot, { recursive: true, force: true });
-    fs.rmSync(otherRoot, { recursive: true, force: true });
+    fs.rmSync(workspaceRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+    fs.rmSync(otherRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('pin and unpin persist per workspace with PEP 503 names', async () => {

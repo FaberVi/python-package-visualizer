@@ -91,7 +91,7 @@ suite('pinIgnoreHandlerFlow', () => {
 
   teardown(() => {
     resetProjectVisualizerConfigForTests();
-    fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    fs.rmSync(workspaceRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('persistPin writes both maps; UI shows Pinned + update-ignored; CodeLens hold applies', async () => {

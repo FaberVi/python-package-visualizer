@@ -19,7 +19,7 @@ suite('usageEvidence', () => {
   });
 
   teardown(() => {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('django-cors-headers detected via INSTALLED_APPS', () => {

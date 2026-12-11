@@ -34,7 +34,7 @@ suite('venvLayout', () => {
       assert.strictEqual(info.type, 'system');
       assert.strictEqual(info.isActive, false);
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 
@@ -49,7 +49,7 @@ suite('venvLayout', () => {
       assert.strictEqual(info.path, venvPath);
       assert.strictEqual(info.isActive, true);
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 
@@ -67,7 +67,7 @@ suite('venvLayout', () => {
       assert.strictEqual(info.path, venvPath);
       assert.strictEqual(info.isActive, false);
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 
@@ -79,7 +79,7 @@ suite('venvLayout', () => {
       assert.strictEqual(info.path, '/prefix');
       assert.strictEqual(info.isActive, true);
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 

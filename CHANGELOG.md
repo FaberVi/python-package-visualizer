@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.4] — 2026-12-11
+
+### Fixed
+
+- Lower the minimum VS Code engine from `^1.146.0` to `^1.141.0` and pin `@types/vscode` to `1.140.0`, the newest published typings not newer than Devin's VS Code 1.141.2 base; this keeps current Devin clients compatible without type-checking APIs they do not expose
+
 ## [3.3.3] — 2026-12-03
 
 ### Added

@@ -12,7 +12,7 @@ suite('parseSetupCfg', () => {
   });
 
   teardown(() => {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('parses install_requires and extras_require', () => {

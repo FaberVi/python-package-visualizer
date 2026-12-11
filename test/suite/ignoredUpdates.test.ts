@@ -50,7 +50,7 @@ suite('ignoredUpdates', () => {
       assert.ok(!fs.existsSync(path.join(workspaceRoot, CONFIG_FILENAME)));
     } finally {
       resetProjectVisualizerConfigForTests();
-      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+      fs.rmSync(workspaceRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 

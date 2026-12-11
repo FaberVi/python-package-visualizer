@@ -43,8 +43,8 @@ suite('pythonResolver', function () {
 
   teardown(() => {
     requireVscodeTestApi().reset();
-    fs.rmSync(rootA, { recursive: true, force: true });
-    fs.rmSync(rootB, { recursive: true, force: true });
+    fs.rmSync(rootA, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+    fs.rmSync(rootB, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   test('resolveVenvAcrossRoots returns venv from second root when first has none', () => {

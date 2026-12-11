@@ -46,7 +46,7 @@ suite('PackageScanner', () => {
   });
 
   teardown(() => {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   });
 
   // ── requirements.txt ───────────────────────────────────────────────────
@@ -341,8 +341,8 @@ suite('PackageScanner', () => {
       assert.strictEqual(contextualScanner.resolvePythonPath(), contextualScanner.resolveForWorkspace(rootB));
     } finally {
       vscodeTest.reset();
-      fs.rmSync(rootA, { recursive: true, force: true });
-      fs.rmSync(rootB, { recursive: true, force: true });
+      fs.rmSync(rootA, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+      fs.rmSync(rootB, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   });
 
